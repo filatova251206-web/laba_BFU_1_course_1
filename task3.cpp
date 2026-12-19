@@ -41,6 +41,20 @@ void processWord(const string& word, ofstream& fout) {
     }
 }
 
+bool isInternalWordConnector(char c, ifstream& fin, const string& currentWord) {
+    if (c != '-' && c != '\'') {
+        return false;
+    }
+    if (currentWord.empty() || !isLetter(currentWord.back())) {
+        return false;
+    }
+    int nextChar = fin.peek();
+    if (nextChar == EOF) {
+        return false;
+    }
+    return isLetter(static_cast<char>(nextChar));
+}
+
 int main() {
     ifstream fin("input.txt");
     ofstream fout("output.txt");
@@ -54,7 +68,7 @@ int main() {
     char c;
 
     while (fin.get(c)) {
-        if (isLetter(c)) {
+        if (isLetter(c) || isInternalWordConnector(c, fin, word)) {
             word += c;
         } else {
             if (!word.empty()) {

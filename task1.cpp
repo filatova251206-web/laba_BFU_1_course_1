@@ -26,6 +26,20 @@ bool consonantsSorted(const string& word) {
     return true;
 }
 
+bool isInternalWordConnector(char c, ifstream& fin, const string& currentWord) {
+    if (c != '-' && c != '\'') {
+        return false;
+    }
+    if (currentWord.empty() || !isLetter(currentWord.back())) {
+        return false;
+    }
+    int nextChar = fin.peek();
+    if (nextChar == EOF) {
+        return false;
+    }
+    return isLetter(static_cast<char>(nextChar));
+}
+
 int main() {
     ifstream fin("input.txt");
     ofstream fout("output.txt");
@@ -60,7 +74,7 @@ int main() {
     string word;
     char c;
     while (fin.get(c)) {
-        if (isLetter(c)) {
+        if (isLetter(c) || isInternalWordConnector(c, fin, word)) {
             word += c;
         } else {
             processWord(word);

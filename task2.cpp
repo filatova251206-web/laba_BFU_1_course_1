@@ -1,4 +1,6 @@
 #include <iostream>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
 #include <algorithm>
@@ -29,23 +31,40 @@ string transformWord(const string& word) {
     return result;
 }
 
+bool isInternalWordConnector(const string& text, size_t i, const string& currentWord) {
+    if (i >= text.length()) {
+        return false;
+    }
+    char c = text[i];
+    if (c != '-' && c != '\'') {
+        return false;
+    }
+    if (currentWord.empty() || !isLetter(currentWord.back())) {
+        return false;
+    }
+    if (i + 1 >= text.length()) {
+        return false;
+    }
+    return isLetter(text[i + 1]);
+}
+
 int main() {
-    string text;
-    cout << "Enter text:\n";
-    if (!getline(cin, text)) {
-        return 0;
+    ifstream fin("input.txt");
+    if (!fin.is_open()) {
+        cout << "File error!\n";
+        return 1;
     }
 
-    if (text.empty() && cin.peek() == '\n') {
-        getline(cin, text);
-    }
+    ostringstream buffer;
+    buffer << fin.rdbuf();
+    string text = buffer.str();
 
     vector<string> suitableWords;
     vector<string> transformedWords;
 
     string word;
     for (size_t i = 0; i <= text.length(); ++i) {
-        if (i < text.length() && isLetter(text[i])) {
+        if (i < text.length() && (isLetter(text[i]) || isInternalWordConnector(text, i, word))) {
             word += text[i];
         } else {
             if (!word.empty()) {
