@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/strings_task2.dir/task2.cpp.o -o strings_task2 

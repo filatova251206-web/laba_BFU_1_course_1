@@ -1,0 +1,5 @@
+/workspaces/laba_BFU_1_course_1/strings/build/CMakeFiles/strings.dir
+/workspaces/laba_BFU_1_course_1/strings/build/CMakeFiles/strings_task2.dir
+/workspaces/laba_BFU_1_course_1/strings/build/CMakeFiles/strings_task3.dir
+/workspaces/laba_BFU_1_course_1/strings/build/CMakeFiles/edit_cache.dir
+/workspaces/laba_BFU_1_course_1/strings/build/CMakeFiles/rebuild_cache.dir
